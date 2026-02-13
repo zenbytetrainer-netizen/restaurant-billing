@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Billing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>South Spice Restaurant</h1>
+      <p>Simple POS &amp; Menu</p>
+    </div>
+    <nav class="main-nav">
+      <button class="nav-btn active" data-target="menuSection">Menu</button>
+      <button class="nav-btn" data-target="cartSection">Cart &amp; Billing</button>
+      <button class="nav-btn" data-target="reportsSection">Reports</button>
+      <button class="nav-btn" data-target="manageMenuSection">Manage Menu</button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- Menu Section -->
+    <section id="menuSection" class="app-section visible">
+      <h2>Menu</h2>
+      <div id="menuGrid" class="menu-grid">
+        <!-- Menu cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- Cart & Billing Section -->
+    <section id="cartSection" class="app-section">
+      <h2>Cart &amp; Billing</h2>
+      <div class="cart-layout">
+        <div class="cart-table-wrapper">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cartBody">
+              <!-- Cart rows injected by JS -->
+            </tbody>
+          </table>
+          <p id="emptyCartMsg" class="muted">Cart is empty. Click on items in the menu to add.</p>
+        </div>
+
+        <aside class="billing-summary">
+          <h3>Bill Summary</h3>
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span id="grandTotal">₹0.00</span>
+          </div>
+
+          <div class="billing-actions">
+            <button id="payNowBtn" class="primary" disabled>Pay Now (QR)</button>
+            <button id="printBillBtn" class="secondary" disabled>Print / Invoice</button>
+            <button id="downloadInvoiceBtn" class="secondary" disabled>Download Invoice</button>
+            <button id="clearCartBtn" class="danger" disabled>Clear Cart</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Reports Section -->
+    <section id="reportsSection" class="app-section">
+      <h2>Monthly Sales Report</h2>
+      <div class="report-controls">
+        <label>
+          Month:
+          <select id="reportMonth"></select>
+        </label>
+        <label>
+          Year:
+          <select id="reportYear"></select>
+        </label>
+        <button id="runReportBtn" class="primary">Run Report</button>
+      </div>
+
+      <div id="reportSummary" class="report-summary">
+        <!-- Summary injected by JS -->
+      </div>
+
+      <div id="reportDetails" class="report-details">
+        <!-- Detailed breakdown injected by JS -->
+      </div>
+    </section>
+
+    <!-- Manage Menu Section -->
+    <section id="manageMenuSection" class="app-section">
+      <h2>Manage Menu</h2>
+      <div class="manage-layout">
+        <form id="menuForm" class="menu-form">
+          <input type="hidden" id="menuItemId" />
+          <div class="form-row">
+            <label for="menuName">Name</label>
+            <input type="text" id="menuName" required />
+          </div>
+          <div class="form-row">
+            <label for="menuPrice">Price (₹)</label>
+            <input type="number" id="menuPrice" min="1" step="1" required />
+          </div>
+          <div class="form-row">
+            <label for="menuImageUrl">Image URL</label>
+            <input type="url" id="menuImageUrl" placeholder="Optional" />
+          </div>
+          <div class="form-row checkbox-row">
+            <label>
+              <input type="checkbox" id="menuAvailable" checked />
+              Available
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="primary" id="saveMenuItemBtn">Save Item</button>
+            <button type="button" class="secondary" id="resetMenuFormBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="admin-menu-list">
+          <h3>Current Menu</h3>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Available</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="adminMenuBody">
+              <!-- Admin menu rows injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Pay by QR</h3>
+        <button id="closeQrModalBtn" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Scan this QR code with your UPI or payment app and enter the total manually.</p>
+        <img id="qrImage" alt="Payment QR Code" />
+        <p class="muted">Total: <span id="qrTotalAmount">₹0.00</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden print area -->
+  <div id="printArea">
+    <div class="print-header">
+      <h1>South Spice Restaurant</h1>
+      <p>Invoice</p>
+    </div>
+    <div class="print-meta">
+      <span id="printDate"></span>
+    </div>
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="printBody">
+        <!-- Filled by JS -->
+      </tbody>
+    </table>
+    <div class="print-totals">
+      <div class="print-grand"><span>Total:</span> <span id="printGrandTotal">₹0.00</span></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
